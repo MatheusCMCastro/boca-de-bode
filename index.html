@@ -127,7 +127,7 @@ dialog::backdrop{background:#1a1210eb}dialog[open]{display:grid;place-items:cent
 <dialog id="leitura" aria-labelledby="tit"><div class="livro"><button class="bt" id="fechar">Fechar</button><div class="folha"><div class="face verso"><canvas></canvas><h3 id="tit"></h3></div><div class="face capa" aria-hidden="true"><h3></h3><canvas></canvas></div></div><div class="miolo"><em id="chap"></em><p class="lf" id="lf"></p><div id="corpo"></div><div><h4>Pontos de atenção</h4><ul id="olhar"></ul></div><small>Matéria de exemplo, de caráter educativo.</small></div></div></dialog>
 
 <style>
-#verso{height:120vh;z-index:0}#verso .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#verso{height:100vh;z-index:0}#verso .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #verso .larg{padding-top:clamp(92px,12vh,130px)}#verso blockquote{margin:0;font:900 clamp(33px,min(4.7vw,6.7vh),80px)/1.02 'Londrina Solid',Impact,sans-serif}
 #verso blockquote .linha>span{white-space:nowrap}
 .quieto #verso{height:110vh}
@@ -159,10 +159,10 @@ dialog::backdrop{background:#1a1210eb}dialog[open]{display:grid;place-items:cent
 #gente a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;color:inherit;text-decoration:none}
 #gente a i{font:900 16px/1 'Londrina Solid',Impact,sans-serif;font-style:normal;display:inline-block;margin-top:8px;border-bottom:3px solid var(--sol)}
 #gente canvas,#gente img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}#gente a:hover canvas,#gente a:hover img,#gente a:focus-visible canvas,#gente a:focus-visible img{transform:scale(1.12) rotate(-4deg)}#gente a:hover h3{color:var(--sol)}
-#gente .av{position:relative;display:block;width:92px;height:92px}#gente .av .solzinho{position:absolute;left:-24%;top:-24%;width:148%!important;height:148%!important;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}#gente a:hover .av .solzinho,#gente a:focus-visible .av .solzinho{transform:rotate(24deg)}
+#gente .av{position:relative;display:block;width:92px;height:92px}#gente .av .solzinho{position:absolute;left:-24%;top:-24%;width:148%!important;height:148%!important;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}#gente a:hover .av .solzinho,#gente a:focus-visible .av .solzinho,#gente a:hover .av img,#gente a:focus-visible .av img{transform:none}
 #gente .cut{position:absolute;left:0;right:0;bottom:0;height:136%;border-radius:0 0 46px 46px;overflow:hidden}
 #gente .cut img{position:absolute;left:50%;top:5%;width:112%;translate:-50% 0;display:block}
-#gente .av{transition:transform .5s cubic-bezier(.2,.8,.2,1)}#gente a:hover .av,#gente a:focus-visible .av{transform:scale(1.12) rotate(-4deg)}
+#gente .av{transition:transform .5s cubic-bezier(.2,.8,.2,1)}#gente a:hover .av,#gente a:focus-visible .av{transform:scale(1.12)}
 #gente canvas{width:92px!important;height:92px;border:0!important}
 #gente canvas{width:100%;display:block;border-bottom:8px solid var(--tinta)}#gente h3{font-size:clamp(25px,2vw,30px);margin:0 0 4px}#gente p{font-size:17px;line-height:1.35}
 @media(max-width:1000px){#gente{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#gente{grid-template-columns:minmax(0,1fr);gap:22px}#gente canvas,#gente .av{width:76px!important;height:76px}#gente .cut{border-radius:0 0 38px 38px}}
@@ -172,10 +172,10 @@ dialog::backdrop{background:#1a1210eb}dialog[open]{display:grid;place-items:cent
 <style>
 #noite{height:200vh;z-index:0;color:var(--areia)}#noite .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #noite .larg{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;padding-bottom:12vh}
-#noite h2{font-size:clamp(52px,7vw,118px);max-width:7.6em}#noite p{font-size:clamp(20px,1.7vw,25px);max-width:20em;color:var(--branco)}
+#noite h2{font-size:clamp(42px,5.6vw,94px);max-width:7.6em}#noite p{font-size:clamp(20px,1.7vw,25px);max-width:20em;color:var(--branco)}
 #noite .bt{background:var(--areia);color:var(--tinta)}#noite .bt:hover{background:var(--sol);color:var(--branco)}
 .quieto #noite{height:100vh}
-@media(max-aspect-ratio:1/1){#noite .larg{justify-content:flex-start;padding-top:96px;gap:14px}#noite h2{font-size:min(11.5vw,64px)}#noite p{font-size:18px}}
+@media(max-aspect-ratio:1/1){#noite .larg{justify-content:flex-start;padding-top:96px;gap:14px}#noite h2{font-size:min(9.2vw,51px)}#noite p{font-size:18px}}
 footer{position:relative;z-index:1;background:var(--tinta);color:var(--branco);padding:56px 0 48px}
 footer .larg{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:28px 44px;align-items:center}
 footer canvas{width:150px;height:150px}footer .lon{font-size:46px;color:var(--areia)}footer p{font-size:16px;line-height:1.45}
@@ -536,7 +536,7 @@ if(!quieto){
   gsap.timeline({scrollTrigger:{trigger:'#topo',start:'top top',end:'bottom bottom',scrub:.7}}).to(prog,{topo:1,...s,duration:1},0)
     .to('#topo .txt',{xPercent:-55,autoAlpha:0,ease:'power2.in',duration:.2},.04).to('#breu',{autoAlpha:1,duration:.05,...s},.6).from('#breu h2',{scale:.72,opacity:0,duration:.14,ease:'power2.out'},.61);
   gsap.timeline({scrollTrigger:{trigger:'#verso',start:'top bottom',end:'bottom top',scrub:.6}}).to(prog,{verso:1,...s,duration:1});
-  gsap.timeline({scrollTrigger:{trigger:'#verso',start:'top 85%',end:'top 12%',scrub:.6}}).from('#verso .linha>span',{yPercent:112,stagger:.5,duration:.8,ease:'power3.out'});
+  gsap.timeline({scrollTrigger:{trigger:'#verso',start:'top 95%',end:'top 30%',scrub:.6}}).from('#verso .linha>span',{yPercent:112,stagger:.5,duration:.8,ease:'power3.out'});
   gsap.timeline({scrollTrigger:{trigger:'#noite',start:'top bottom',end:'bottom bottom',scrub:.8}}).to(prog,{noite:1,...s});
   gsap.from('#noite .larg>*',{y:50,opacity:0,stagger:.14,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#noite',start:'top 25%'}});
   $$('#ideias h2,#morro h2,#roda h2').forEach(h=>{h.innerHTML=`<span class="linha"><span>${h.innerHTML}</span></span>`;gsap.from(h.querySelector('span span'),{yPercent:108,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
