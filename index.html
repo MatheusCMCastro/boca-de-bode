@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Uma comunidade de investidores que mastiga a ideia antes de engolir.">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="lib/fontes.css">
+<link rel="stylesheet" href="fontes.css">
 <style>
 /* Papel de cordel: areia no amanhecer, amarelo ao meio-dia, tinta à noite. Vermelho é só o sol. */
 :root{color-scheme:light;--tinta:#1a1210;--areia:#e3cd9f;--amarelo:#f5bf3d;--verde:#9accb6;--branco:#f7e9e4;--sol:#dd2c1a}
@@ -186,7 +186,7 @@ footer canvas{width:150px;height:150px}footer .lon{font-size:46px;color:var(--ar
 <section id="noite"><div class="palco"><div class="larg"><h2>O bode sobe devagar</h2><p>Um passo firme, uma mastigada, outro passo. A conversa continua no próximo encontro.</p><a class="bt" href="#topo">Voltar ao amanhecer</a></div></div></section>
 <footer class="faixa"><div class="larg"><canvas class="carimbo" width="300" height="300" aria-hidden="true"></canvas><div class="lon">Boca<br>de Bode</div><p>O Boca de Bode é uma comunidade de investidores. O conteúdo deste site é educativo e reflete opiniões pessoais dos membros. Cada pessoa decide e investe por conta própria. Desenhos e marca criados para este site, com letras Londrina Solid e Zilla Slab.</p></div></footer>
 
-<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="lib/three.min.js"></script>
+<script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="three.min.js"></script>
 <script>
 /* ===== Oficina de xilogravura: tudo é desenhado em canvas, sem imagem externa =====
    Tinta = preto, papel = vermelho puro, destaque = verde puro. A cor final entra depois. */
@@ -416,7 +416,7 @@ $('#fechar').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.targe
 /* ---------- Membros (ícone do bode no lugar da foto, por enquanto) ---------- */
 const selo=$('.carimbo');
 $('#gente').innerHTML=[['Henrique Pena','Head Trader'],['Marcelo Tolentino','Imobiliário'],['Daniel Moreira','Compliance e Jurídico'],['Daniel Magalhães','Fusões e Aquisições e Dividendos'],['Francisco Castro Neto','Geopolítica e Ações'],['Flávio Baiano','Juros e Títulos Públicos'],['Alexandre Branco','Commodities e Antifraude'],['Gustavo Rosa','Ações'],['Ricardo Brum','Agro'],['Cristiano Viana','Logística'],['Matheus Castro','Swing Trade e Long Short']]
-  .map(([n,a])=>{const f=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ /g,'-');return `<li><a href="membros/${f}.html">${f==='matheus-castro'?'<img src="membros/matheus.webp" alt="">':'<canvas width="176" height="176" aria-hidden="true"></canvas>'}<div><h3>${n}</h3><p>${a}</p><i>Ver página</i></div></a></li>`}).join('');
+  .map(([n,a])=>{const f=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ /g,'-');return `<li><a href="membro-${f}.html">${f==='matheus-castro'?'<img src="matheus.webp" alt="">':'<canvas width="176" height="176" aria-hidden="true"></canvas>'}<div><h3>${n}</h3><p>${a}</p><i>Ver página</i></div></a></li>`}).join('');
 $$('#gente canvas').forEach(c=>c.getContext('2d').drawImage(selo,0,0));
 
 /* ---------- Lições da subida ---------- */
