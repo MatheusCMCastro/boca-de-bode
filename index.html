@@ -66,7 +66,11 @@ nav :focus-visible{outline-offset:-4px;outline-color:var(--areia)}
 #quem .fala{font:900 clamp(46px,5.6vw,84px)/.95 'Londrina Solid',Impact,sans-serif;max-width:9em}#quem .duas>div>p:not(.fala){margin-top:22px;color:var(--branco)}#quem .regra{font-size:clamp(21px,1.8vw,26px);color:var(--areia)!important;font-weight:600}
 #quem ol{list-style:none;margin:0;padding:0}#quem li{padding:22px 0 24px;border-top:5px solid var(--areia);color:var(--branco)}
 #quem li h3{font-size:clamp(32px,3.3vw,48px);color:var(--areia);margin-bottom:8px}
-#quem svg{display:block;width:100%;height:clamp(70px,11vw,150px);margin-top:clamp(60px,8vw,110px)}
+#quem>svg{display:block;width:100%;height:clamp(70px,11vw,150px);margin-top:clamp(60px,8vw,110px)}
+/* mordida: a arcada de cima desce e encontra a de baixo perto do topo da tela */
+#cima{position:fixed;left:0;top:0;width:100%;z-index:15;pointer-events:none;visibility:hidden;will-change:transform}
+#cima .gengiva{height:70vh;background:var(--tinta)}#cima svg{display:block;width:100%;height:clamp(70px,11vw,150px);margin-top:-1px}
+.quieto #cima{display:none}
 @media(max-width:820px){#quem .duas{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="quem"><div class="larg duas">
@@ -79,6 +83,7 @@ nav :focus-visible{outline-offset:-4px;outline-color:var(--areia)}
   <li><h3>O risco fala primeiro</h3>Antes do ganho, a comunidade pergunta quanto dá para perder.</li>
   <li><h3>Tombo também se conta</h3>Erro contado em voz alta vira aula para todos.</li></ol></div>
   <svg id="dentes" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div id="cima" aria-hidden="true"><div class="gengiva"></div><svg viewBox="0 0 1200 120" preserveAspectRatio="none"></svg></div>
 </section>
 
 <style>
@@ -370,6 +375,13 @@ gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true
 $$('.faixa').forEach((f,n)=>{const r=sorteio(n+3),p=[];for(let x=0;x<=100;x+=1.6)p.push(`${x}% ${(r()*11).toFixed(1)}px`);f.style.clipPath=`polygon(${p.join()},100% 0,100% 100%,0 100%)`});
 /* dentes de baixo do bode: a saída da boca */
 $('#dentes').innerHTML=(r=>{let s=`<rect y="112" width="1200" height="10" fill="${COR.verde}"/>`;for(let i=0;i<9;i++){const x=6+i*133,t=8+r()*20+Math.abs(i-4)*5;s+=`<path d="M${x+6} 122L${x} ${t+26}Q${x+4} ${t} ${x+30} ${t}L${x+94} ${t-4+r()*8}Q${x+122} ${t+2} ${x+124} ${t+28}L${x+116} 122Z" fill="${COR.branco}"/>`;for(let j=0;j<4;j++){const a=x+24+j*24+r()*8;s+=`<path d="M${a} ${t+30+r()*20}q3 ${22+r()*20} 0 ${46+r()*20}q-4 -20 0 -60Z" fill="${COR.tinta}"/>`}}return s})(sorteio(4));
+$('#cima svg').innerHTML=`<g transform="translate(0,120) scale(1,-1)">${$('#dentes').innerHTML.replace(/<rect[^>]*>/,'')}</g>`;
+if(!quieto){const d=$('#dentes'),cima=$('#cima');let ant=-1;
+ const morde=()=>{const H=innerHeight,b=d.getBoundingClientRect(),ponta=b.top+b.height*.16,fecha=H*.14,alto=cima.offsetHeight;
+  let y;if(ponta>fecha){const k=Math.max(0,Math.min(1,1-(ponta-fecha)/(H*.42)));y=fecha*(k*k*(3-2*k))}else y=ponta;
+  if(ponta<fecha&&ponta>fecha-70)y+=9*Math.sin((fecha-ponta)/70*Math.PI);
+  const v=y>1&&b.bottom>-40;cima.style.visibility=v?'visible':'hidden';if(v&&y!==ant){cima.style.transform=`translateY(${(y-alto+b.height*.16).toFixed(1)}px)`;ant=y}};
+ addEventListener('scroll',morde,{passive:true});addEventListener('resize',morde);morde()}
 
 /* ---------- Marca: carimbo do bode ---------- */
 {let t;$$('.carimbo').forEach(e=>{if(!t){const[t2,c]=folha(1000,1000);t=t2;c.fillStyle=SOL;c.beginPath();for(let a=0;a<6.3;a+=.12)c.lineTo(500+Math.cos(a)*(486+Math.sin(a*37)*7),500+Math.sin(a)*(486+Math.sin(a*37)*7));c.fill();c.clip();
