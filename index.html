@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Uma comunidade de investidores que mastiga a ideia antes de engolir.">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="fontes.css">
+<link rel="preload" href="londrina-solid-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="londrina-solid-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="zilla-slab-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="three.min.js" as="script"><style>@font-face{font-family:'Londrina Solid';font-weight:400;font-display:swap;src:url(londrina-solid-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Londrina Solid';font-weight:900;font-display:swap;src:url(londrina-solid-latin-900-normal.woff2) format('woff2')}@font-face{font-family:'Zilla Slab';font-weight:400;font-display:swap;src:url(zilla-slab-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Zilla Slab';font-weight:600;font-display:swap;src:url(zilla-slab-latin-600-normal.woff2) format('woff2')}</style>
 <style>
 /* Papel de cordel: areia no amanhecer, amarelo ao meio-dia, tinta à noite. Vermelho é só o sol. */
 :root{color-scheme:light;--tinta:#1a1210;--areia:#e3cd9f;--amarelo:#f5bf3d;--verde:#9accb6;--branco:#f7e9e4;--sol:#dd2c1a}
@@ -36,10 +36,10 @@ nav{transition:translate .7s cubic-bezier(.2,.8,.2,1),opacity .5s,visibility .7s
 nav a{color:inherit;text-decoration:none;font:400 20px/1 'Londrina Solid',Impact,sans-serif;padding:0 14px;height:44px;display:flex;align-items:center;gap:10px}
 nav a:hover{color:var(--areia)}nav .marca{white-space:nowrap;font-weight:900;font-size:25px;margin-right:auto;padding-left:4px}nav canvas{width:44px;height:44px}
 nav :focus-visible{outline-offset:-4px;outline-color:var(--areia)}
-@media(max-width:600px){nav a{padding:0 9px;font-size:18px}nav .marca{font-size:20px;gap:6px}nav canvas{width:38px;height:38px}}
-@media(max-width:375px){nav a{padding:0 6px;font-size:17px}nav .marca{font-size:18px}nav canvas{width:32px;height:32px}}
+@media(max-width:600px){nav a{padding:0 9px;font-size:18px}nav .marca{font-size:20px;gap:6px}nav canvas{width:38px;height:38px}nav .marca span{display:none}}
+@media(max-width:375px){nav a{padding:0 5px;font-size:16.5px}nav .marca{font-size:18px}nav canvas{width:32px;height:32px}}
 </style>
-<nav aria-label="Principal" class="oculto"><a class="marca" href="#topo"><canvas class="carimbo" width="176" height="176" aria-hidden="true"></canvas>Boca de Bode</a><a href="#ideias">Ideias</a><a href="#morro">Morro</a><a href="#roda">Membros</a></nav>
+<nav aria-label="Principal" class="oculto"><a class="marca" href="#topo"><canvas class="carimbo" width="176" height="176" aria-hidden="true"></canvas><span>Boca de Bode</span></a><a href="#topo" class="ini">Início</a><a href="#ideias">Ideias</a><a href="#morro">Disciplina</a><a href="#roda">Membros</a></nav>
 
 <style>
 #topo{height:340vh}#topo .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -132,29 +132,19 @@ dialog::backdrop{background:#1a1210eb}dialog[open]{display:grid;place-items:cent
 <span class="linha"><span>Quem compra só por ouvir</span></span><span class="linha"><span>vende só por desespero;</span></span><span class="linha"><span>o bode mastiga a ideia</span></span><span class="linha"><span>e depois põe o tempero:</span></span><span class="linha"><span>primeiro mede o tamanho</span></span><span class="linha"><span>do tombo. Depois, dinheiro.</span></span></blockquote></div></div></section>
 
 <style>
-#morro{background:var(--amarelo);padding:clamp(80px,10vw,140px) 0 0}
-#morro .cab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 70px;align-items:end}#morro .cab p{font-size:20px}
-.botoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 40px;margin-top:46px}
-.botoes label{display:grid;gap:4px;font-weight:600}.botoes output{font:900 36px/1 'Londrina Solid',Impact,sans-serif}
-input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:linear-gradient(var(--tinta),var(--tinta)) center/100% 6px no-repeat;margin:0;cursor:grab}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:38px;background:var(--sol);border:5px solid var(--tinta);border-radius:0}
-input[type=range]::-moz-range-thumb{width:18px;height:30px;background:var(--sol);border:5px solid var(--tinta);border-radius:0}
-.contas{display:flex;flex-wrap:wrap;gap:20px 64px;margin-top:40px;align-items:end}.contas div{font-weight:600}.contas b{display:block;font:900 clamp(38px,4.4vw,62px)/1 'Londrina Solid',Impact,sans-serif;font-variant-numeric:tabular-nums}.contas .tot b{font-size:clamp(58px,8.4vw,124px);line-height:.88}
-#morro canvas{display:block;width:100%;height:clamp(300px,40vw,540px);margin-top:10px}
-#morro small{display:block;font-size:15px;padding:14px 0 30px;color:var(--branco)}.chao{background:var(--tinta)}
-.lic{padding-top:clamp(50px,6vw,90px);color:var(--branco)}.lic h3{font-size:clamp(40px,5vw,72px);color:var(--amarelo);margin-bottom:34px}
-#licoes{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 36px}
-#licoes li{border-top:5px solid var(--amarelo);padding-top:16px}#licoes b{display:block;font:900 clamp(26px,2.4vw,34px)/1 'Londrina Solid',Impact,sans-serif;color:var(--amarelo);margin-bottom:8px}#licoes p{font-size:17px}
-@media(max-width:900px){#licoes{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){#licoes{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:820px){#morro .cab,.botoes{grid-template-columns:minmax(0,1fr)}.botoes{gap:12px}.contas{gap:16px 34px}.contas .tot{flex-basis:100%}}
+#morro{background:var(--amarelo);padding:clamp(80px,10vw,140px) 0 0;overflow:clip}
+#morro .duas{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 70px;align-items:end}
+#morro .lead{font:900 clamp(30px,3.2vw,48px)/1.05 'Londrina Solid',Impact,sans-serif;max-width:none}
+.pilares{list-style:none;margin:clamp(44px,5vw,70px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px}
+.pilares li{border-top:6px solid var(--tinta);padding-top:18px}.pilares b{display:block;font:900 clamp(28px,2.6vw,38px)/1 'Londrina Solid',Impact,sans-serif;margin-bottom:10px}.pilares p{font-size:18px}
+#morro .cume{display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,50px)}
+@media(max-width:820px){#morro .duas,.pilares{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="morro" class="faixa"><div class="larg"><div class="cab"><h2>A subida do morro</h2><p>Construir patrimônio é uma subida longa: aporte constante, juro composto e paciência nas quedas. A ladeira começa quase plana e empina no fim. Mexa nos controles e veja até onde o bode chega.</p></div>
-<div class="botoes"><label>Guardar por mês<output id="oA" for="aporte"></output><input type="range" id="aporte" min="100" max="5000" step="100" value="500"></label>
-<label>Durante<output id="oN" for="anos"></output><input type="range" id="anos" min="5" max="35" step="1" value="25"></label>
-<label>Juro ao ano, acima da inflação<output id="oJ" for="juro"></output><input type="range" id="juro" min="0" max="10" step="0.5" value="5"></label></div>
-<div class="contas" aria-live="polite"><div class="tot"><b id="total"></b>no alto do morro</div><div><b id="bolso"></b>saíram do bolso</div><div><b id="juros"></b>vieram do juro</div></div></div>
-<canvas id="ladeira" role="img" aria-label="Morro que cresce com o tempo: a base é o dinheiro guardado e o alto é o juro acumulado"></canvas>
-<div class="chao"><div class="larg lic"><h3>O que a subida ensina</h3><ol id="licoes"></ol></div><small class="larg">Contas ilustrativas: aporte no fim de cada mês, taxa constante, valores de hoje, antes de imposto e custos. Os exemplos usam R$ 500 por mês a 5% ao ano acima da inflação. Na vida real a taxa muda todo ano.</small></div></section>
+<section id="morro" class="faixa"><div class="larg"><div class="duas"><h2>Disciplina</h2><p class="lead">Patrimônio se constrói no tédio: o aporte de todo mês, inclusive dos meses em que sobra pouco.</p></div>
+<ol class="pilares"><li><b>Poupar vem primeiro</b><p>A parte do investimento sai assim que o dinheiro entra, antes das outras contas. O que fica para o fim do mês costuma sumir no caminho.</p></li>
+<li><b>Constância vale mais que a taxa</b><p>Guardar sempre, nos meses bons e nos ruins, pesa mais no resultado do que acertar o melhor investimento do ano.</p></li>
+<li><b>O tempo faz o resto</b><p>O juro composto trabalha devagar no começo e acelera no fim. Quem segue firme nas quedas chega à parte da subida em que o dinheiro trabalha sozinho.</p></li></ol></div>
+<canvas class="cume" aria-hidden="true"></canvas></section>
 
 <style>
 #roda{background:var(--areia);padding:clamp(80px,10vw,140px) 0 clamp(60px,7vw,100px)}
@@ -164,26 +154,29 @@ input[type=range]::-moz-range-thumb{width:18px;height:30px;background:var(--sol)
 #gente a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;color:inherit;text-decoration:none}
 #gente a i{font:900 16px/1 'Londrina Solid',Impact,sans-serif;font-style:normal;display:inline-block;margin-top:8px;border-bottom:3px solid var(--sol)}
 #gente canvas,#gente img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}#gente a:hover canvas,#gente a:hover img,#gente a:focus-visible canvas,#gente a:focus-visible img{transform:scale(1.12) rotate(-4deg)}#gente a:hover h3{color:var(--sol)}
-#gente img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:var(--sol);display:block}
+#gente .av{position:relative;display:block;width:92px;height:92px}#gente .av::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--sol)}
+#gente .cut{position:absolute;left:0;right:0;bottom:0;height:138%;border-radius:0 0 46px 46px;overflow:hidden}
+#gente .cut img{position:absolute;left:50%;top:6%;width:122%;translate:-50% 0;display:block}
+#gente .av{transition:transform .5s cubic-bezier(.2,.8,.2,1)}#gente a:hover .av,#gente a:focus-visible .av{transform:scale(1.12) rotate(-4deg)}
 #gente canvas{width:92px!important;height:92px;border:0!important}
 #gente canvas{width:100%;display:block;border-bottom:8px solid var(--tinta)}#gente h3{font-size:clamp(25px,2vw,30px);margin:0 0 4px}#gente p{font-size:17px;line-height:1.35}
-@media(max-width:1000px){#gente{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#gente{grid-template-columns:minmax(0,1fr);gap:22px}#gente canvas,#gente img{width:76px!important;height:76px}}
+@media(max-width:1000px){#gente{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#gente{grid-template-columns:minmax(0,1fr);gap:22px}#gente canvas,#gente .av{width:76px!important;height:76px}#gente .cut{border-radius:0 0 38px 38px}}
 </style>
 <section id="roda" class="faixa"><div class="larg"><div class="cab"><h2>Membros da comunidade</h2><p>Cada membro traz a sua área de estudo para a conversa.</p></div><ol id="gente"></ol></div></section>
 
 <style>
 #noite{height:200vh;z-index:0;color:var(--areia)}#noite .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #noite .larg{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;padding-bottom:12vh}
-#noite h2{font-size:clamp(60px,9vw,150px);max-width:5.2em}#noite p{font-size:clamp(20px,1.7vw,25px);max-width:20em;color:var(--branco)}
+#noite h2{font-size:clamp(52px,7vw,118px);max-width:7.6em}#noite p{font-size:clamp(20px,1.7vw,25px);max-width:20em;color:var(--branco)}
 #noite .bt{background:var(--areia);color:var(--tinta)}#noite .bt:hover{background:var(--sol);color:var(--branco)}
 .quieto #noite{height:100vh}
-@media(max-aspect-ratio:1/1){#noite .larg{justify-content:flex-start;padding-top:104px;gap:18px}#noite h2{font-size:clamp(56px,17vw,120px)}}
+@media(max-aspect-ratio:1/1){#noite .larg{justify-content:flex-start;padding-top:96px;gap:14px}#noite h2{font-size:min(11.5vw,64px)}#noite p{font-size:18px}}
 footer{position:relative;z-index:1;background:var(--tinta);color:var(--branco);padding:56px 0 48px}
 footer .larg{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:28px 44px;align-items:center}
 footer canvas{width:150px;height:150px}footer .lon{font-size:46px;color:var(--areia)}footer p{font-size:16px;line-height:1.45}
 @media(max-width:820px){footer .larg{grid-template-columns:auto minmax(0,1fr)}footer canvas{width:104px;height:104px}footer p{grid-column:1/-1}}
 </style>
-<section id="noite"><div class="palco"><div class="larg"><h2>O bode sobe devagar</h2><p>Um passo firme, uma mastigada, outro passo. A conversa continua no próximo encontro.</p><a class="bt" href="#topo">Voltar ao amanhecer</a></div></div></section>
+<section id="noite"><div class="palco"><div class="larg"><h2>Enquanto uns choram, outros vendem lenços.</h2><p>As grandes oportunidades são vistas com a mente.</p><a class="bt" href="#topo">Voltar ao amanhecer</a></div></div></section>
 <footer class="faixa"><div class="larg"><canvas class="carimbo" width="300" height="300" aria-hidden="true"></canvas><div class="lon">Boca<br>de Bode</div><p>O Boca de Bode é uma comunidade de investidores. O conteúdo deste site é educativo e reflete opiniões pessoais dos membros. Cada pessoa decide e investe por conta própria. Desenhos e marca criados para este site, com letras Londrina Solid e Zilla Slab.</p></div></footer>
 
 <script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="three.min.js"></script>
@@ -379,13 +372,14 @@ $$('.faixa').forEach((f,n)=>{const r=sorteio(n+3),p=[];for(let x=0;x<=100;x+=1.6
 $('#dentes').innerHTML=(r=>{let s=`<rect y="112" width="1200" height="10" fill="${COR.verde}"/>`;for(let i=0;i<9;i++){const x=6+i*133,t=8+r()*20+Math.abs(i-4)*5;s+=`<path d="M${x+6} 122L${x} ${t+26}Q${x+4} ${t} ${x+30} ${t}L${x+94} ${t-4+r()*8}Q${x+122} ${t+2} ${x+124} ${t+28}L${x+116} 122Z" fill="${COR.branco}"/>`;for(let j=0;j<4;j++){const a=x+24+j*24+r()*8;s+=`<path d="M${a} ${t+30+r()*20}q3 ${22+r()*20} 0 ${46+r()*20}q-4 -20 0 -60Z" fill="${COR.tinta}"/>`}}return s})(sorteio(4));
 
 /* ---------- Marca: carimbo do bode ---------- */
-$$('.carimbo').forEach(e=>{const[t,c]=folha(1000,1000);c.fillStyle=SOL;c.beginPath();for(let a=0;a<6.3;a+=.12)c.lineTo(500+Math.cos(a)*(486+Math.sin(a*37)*7),500+Math.sin(a)*(486+Math.sin(a*37)*7));c.fill();c.clip();
-  c.drawImage(bodeFrente(1,.16),15,55,970,1067);imprime(t,{papel:COR.branco});
-  const d=e.getContext('2d');d.imageSmoothingQuality='high';d.drawImage(t,0,0,e.width,e.height)});
+{let t;$$('.carimbo').forEach(e=>{if(!t){const[t2,c]=folha(1000,1000);t=t2;c.fillStyle=SOL;c.beginPath();for(let a=0;a<6.3;a+=.12)c.lineTo(500+Math.cos(a)*(486+Math.sin(a*37)*7),500+Math.sin(a)*(486+Math.sin(a*37)*7));c.fill();c.clip();
+  c.drawImage(bodeFrente(1,.16),15,55,970,1067);imprime(t,{papel:COR.branco})}
+  const d=e.getContext('2d');d.imageSmoothingQuality='high';d.drawImage(t,0,0,e.width,e.height)})}
 
 /* ---------- Menu só depois de entrar na boca ---------- */
 {const nav=$('nav'),topo=$('#topo'),lim=()=>quieto?innerHeight*.5:(topo.offsetHeight-innerHeight)*.58;
  const ve=()=>nav.classList.toggle('oculto',scrollY<lim());addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);ve()}
+$$('nav .marca,nav .ini').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const h=document.documentElement;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=''}));
 /* ---------- "Ver as ideias": a câmera entra devagar pela boca ---------- */
 $('#topo .bt').addEventListener('click',e=>{e.preventDefault();const alvo=$('#quem').getBoundingClientRect().top+scrollY+2,html=document.documentElement;
   if(quieto){scrollTo(0,alvo);return}
@@ -404,8 +398,9 @@ const IDEIAS=[
 const jornal=$('#jornal');
 jornal.innerHTML=IDEIAS.map((x,i)=>`<li><button class="nota" style="--p:${x.p}" data-i="${i}"><span class="q"><em>${x.c}</em><b>${x.t}</b><canvas></canvas><span>${x.f}</span><i>Ler →</i></span></button></li>`).join('');
 const copia=(de,para)=>{para.width=de.width;para.height=de.height;para.getContext('2d').drawImage(de,0,0)};
-const gravuras=IDEIAS.map(x=>imprime(capa(x.d),{papel:x.p}));
-$$('.nota').forEach((b,i)=>{copia(gravuras[i],b.querySelector('canvas'));b.onclick=()=>abre(i)});
+const gravuras=[];const grava=()=>{if(gravuras.length)return;IDEIAS.forEach((x,i)=>{gravuras[i]=imprime(capa(x.d),{papel:x.p});copia(gravuras[i],$$('.nota')[i].querySelector('canvas'))})};
+$$('.nota').forEach((b,i)=>{b.querySelector('canvas').width=600;b.querySelector('canvas').height=600;b.onclick=()=>{grava();abre(i)}});
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();grava()}},{rootMargin:'1200px 0px'}).observe($('#jornal'));
 const dlg=$('#leitura');
 function abre(i){const x=IDEIAS[i];dlg.style.setProperty('--p',x.p);$('#tit').textContent=x.t;$('.capa h3').textContent=x.t;$('#chap').textContent=x.c;$('#lf').textContent=x.f;$('#corpo').innerHTML=x.a.map(p=>`<p>${p}</p>`).join('');$('#olhar').innerHTML=x.o.map(o=>`<li>${o}</li>`).join('');dlg.querySelectorAll('.face canvas').forEach(c=>copia(gravuras[i],c));
   dlg.showModal();dlg.scrollTop=0;if(quieto)return;
@@ -416,42 +411,12 @@ $('#fechar').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.targe
 /* ---------- Membros (ícone do bode no lugar da foto, por enquanto) ---------- */
 const selo=$('.carimbo');
 $('#gente').innerHTML=[['Henrique Pena','Head Trader'],['Marcelo Tolentino','Imobiliário'],['Daniel Moreira','Compliance e Jurídico'],['Daniel Magalhães','Fusões e Aquisições e Dividendos'],['Francisco Castro Neto','Geopolítica e Ações'],['Flávio Baiano','Juros e Títulos Públicos'],['Alexandre Branco','Commodities e Antifraude'],['Gustavo Rosa','Ações'],['Ricardo Brum','Agro'],['Cristiano Viana','Logística'],['Matheus Castro','Swing Trade e Long Short']]
-  .map(([n,a])=>{const f=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ /g,'-');return `<li><a href="membro-${f}.html">${f==='matheus-castro'?'<img src="matheus.webp" alt="">':'<canvas width="176" height="176" aria-hidden="true"></canvas>'}<div><h3>${n}</h3><p>${a}</p><i>Ver página</i></div></a></li>`}).join('');
+  .map(([n,a])=>{const f=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ /g,'-');return `<li><a href="membro-${f}.html">${f==='matheus-castro'?'<span class="av"><span class="cut"><img src="matheus.webp" alt="" loading="lazy" decoding="async"></span></span>':'<canvas width="176" height="176" aria-hidden="true"></canvas>'}<div><h3>${n}</h3><p>${a}</p><i>Ver página</i></div></a></li>`}).join('');
 $$('#gente canvas').forEach(c=>c.getContext('2d').drawImage(selo,0,0));
 
-/* ---------- Lições da subida ---------- */
-$('#licoes').innerHTML=[
- ['Os primeiros anos parecem parados','Depois de 10 anos, o juro responde por pouco mais de 20% do saldo. Depois de 25, por quase metade. A ladeira só empina para quem continua subindo.'],
- ['Tempo pesa tanto quanto dinheiro','Começar dez anos antes, com os mesmos R$ 500, leva o morro de cerca de R$ 293 mil para R$ 554 mil. É quase o efeito de dobrar o aporte.'],
- ['Um ponto a menos custa caro','Cair de 5% para 4% ao ano tira cerca de 13% do alto do morro em 25 anos. Taxas, custos e impostos mordem exatamente esse ponto.'],
- ['Inflação é a ladeira que desce','O simulador usa juro acima da inflação de propósito. Um rendimento de 10% com inflação de 6% sobe só cerca de 3,8% de verdade.'],
- ['Dividendo reinvestido é aporte extra','Cada provento que volta para a carteira compra mais participação e gera o provento seguinte, sem sair do seu bolso.'],
- ['A queda faz parte da subida','Em décadas de mercado, quedas fortes acontecem. Quem mantém o aporte nessas fases compra mais barato e encurta a subida.']]
- .map(([t,p])=>`<li><b>${t}</b><p>${p}</p></li>`).join('');
-
-/* ---------- Morro do juro composto ---------- */
-const bodinho=imprime(bodeInteiro(1),{papel:COR.amarelo}),lad=$('#ladeira'),BR=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
-const saldo=(A,m,i)=>i?A*((1+i)**m-1)/i:A*m;let visto={k:0};
-function morro(){const A=+$('#aporte').value,N=+$('#anos').value,J=+$('#juro').value,i=(1+J/100)**(1/12)-1,T=saldo(A,N*12,i),B=A*N*12;
-  $('#oA').textContent=BR.format(A);$('#oN').textContent=N+' anos';$('#oJ').textContent=J.toLocaleString('pt-BR',{minimumFractionDigits:1})+'%';$('#total').textContent=BR.format(T);$('#bolso').textContent=BR.format(B);$('#juros').textContent=BR.format(Math.round(T)-B);
-  const W=lad.clientWidth,H=lad.clientHeight,k=Math.min(2,devicePixelRatio||1);lad.width=W*k;lad.height=H*k;const c=lad.getContext('2d');c.scale(k,k);
-  const tam=Math.min(170,W*.24),x0=Math.max(20,(W-1240)/2),x1=W-Math.max(tam*.7,(W-1240)/2+tam*.4),pe=52,alt=(H-pe-tam*.9)*visto.k*(.42+.58*Math.min(1,Math.log(T/3000)/Math.log(5.6e3)));
-  const m=x=>Math.max(0,Math.min(1,(x-x0)/(x1-x0)))*N*12,yT=x=>H-pe-saldo(A,m(x),i)/T*alt,yB=x=>H-pe-A*m(x)/T*alt;
-  const area=f=>{const p=new Path2D();p.moveTo(0,H);for(let x=0;x<=W;x+=4)p.lineTo(x,f(x));p.lineTo(W,H);p.closePath();return p};
-  cheia(c,area(yT),COR.tinta);
-  // juro: a parte riscada. bolso: tinta cheia
-  const xl=x1-(x1-x0)*.02,yl=(yT(xl)+yB(xl))/2,fz=W<600?20:28,ye=x=>yB(x)-yT(x),cabe=ye(xl)>fz*2.1&&yT(xl-fz*4.4)<yl-fz*.9;
-  const r=sorteio(6);for(let x=x0;x<W;x+=15)for(let y=yT(x)+9,g=yB(x)-5;y<g;y+=13){const X=x+r()*12;if(cabe&&X>xl-fz*4.9&&X<xl+fz*.5&&Math.abs(y-yl)<fz*.72)continue;const a=z=>Math.atan2(yT(z+5)-yT(z-5),10)*.75+Math.atan2(yB(z+5)-yB(z-5),10)*.25;goiva(c,X,y+r()*5,20+r()*16,4.6,a,COR.sol)}
-  c.strokeStyle=COR.amarelo;c.lineWidth=4;c.setLineDash([14,9]);c.beginPath();for(let x=x0;x<=W;x+=6)c.lineTo(x,yB(x));c.stroke();c.setLineDash([]);
-  c.font=`600 ${W<600?14:17}px 'Zilla Slab',serif`;c.fillStyle=COR.branco;c.textAlign='center';const pas=N>20?5:N>10?(W<600?5:2):1;for(let a=pas;a<=N;a+=pas){const x=x0+(x1-x0)*a/N;if(a%pas===0&&x<W-20)c.fillText(a===pas?a+' anos':a,x,H-14);c.fillRect(x-1.5,H-pe+8,3,9)}
-  const xb=x1-(x1-x0)*.13,lb=yB(xb);if(H-pe-lb>40){c.font=`900 ${W<600?20:28}px 'Londrina Solid',sans-serif`;c.fillStyle=COR.amarelo;c.textAlign='right';c.fillText('do bolso',x1,Math.min(H-pe-8,yB(x1)+(H-pe-yB(x1))*.6))}
-  if(!cabe&&J){const x=x1-tam*.5;c.font=`900 ${fz}px 'Londrina Solid',sans-serif`;c.fillStyle=COR.tinta;c.textAlign='right';c.fillText('do juro',x,yT(x-fz*1.5)-fz*.9)}
-  if(cabe){c.font=`900 ${fz}px 'Londrina Solid',sans-serif`;c.fillStyle=COR.branco;c.textAlign='right';c.fillText('do juro',xl,yl+fz*.36)}
-  // o bode no alto
-  const s=tam/700,gx=x1-tam*.12,gy=yT(x1)-606*s+4;c.drawImage(bodinho,gx-tam*.36,gy,tam,640*s)}
-['aporte','anos','juro'].forEach(i=>$('#'+i).addEventListener('input',()=>{visto.k=1;morro()}));
-if(quieto)visto.k=1;else ScrollTrigger.create({trigger:lad,start:'top 88%',once:true,onEnter:()=>gsap.to(visto,{k:1,duration:2.2,ease:'power3.out',onUpdate:morro})});
-new ResizeObserver(morro).observe(lad);document.fonts?.ready.then(morro);
+/* ---------- Disciplina: o bode subindo o morro ---------- */
+{const f=x=>430-Math.pow(x/2400,1.7)*330+8*Math.sin(x/60),[e,g]=serra(2400,470,f,{s:31,linhas:12,passo:22,w:7,L:56});mandacaru(g,420,f(420)+30,150,5);mandacaru(g,1300,f(1300)+34,120,8);
+ const x=2050;g.drawImage(bodeInteiro(1),x-140,f(x)-262,300,274);imprime(e,{papel:COR.amarelo});copia(e,$('#morro .cume'))}
 
 /* ---------- As três cenas em 3D ---------- */
 const GRAU=35,D=10/(2*Math.tan(GRAU*Math.PI/360)),rato={x:0,y:0,X:0,Y:0},prog={topo:0,verso:0,noite:0};
@@ -565,7 +530,7 @@ if(!quieto){
   gsap.from('#quem .duas>div>p,#quem li',{y:44,opacity:0,stagger:.09,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#quem .duas',start:'top 78%'}});
   gsap.from('#gente li',{y:60,opacity:0,stagger:.1,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'#gente',start:'top 85%'}});
   gsap.from('#jornal li',{y:60,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:'#jornal',start:'top 85%'}});
-  gsap.from('#licoes li',{y:40,opacity:0,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#licoes',start:'top 88%'}});
+  gsap.from('.pilares li',{y:40,opacity:0,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.pilares',start:'top 85%'}});
 }
 }
 </script>
