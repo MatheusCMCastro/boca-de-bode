@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>try{history.scrollRestoration="manual"}catch(e){}</script>
 <title>Boca de Bode</title>
 <meta name="claude:search" content="Site cinematográfico do Boca de Bode, uma comunidade de investidores, todo em xilogravura de cordel. A câmera entra pela boca do bode, as ideias aparecem como uma página de notícias em folhetos, um simulador de juros compostos vira um morro que o bode sobe e a página apresenta os membros. Landing page, 3D com rolagem.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,6 +12,7 @@
 <style>
 /* Papel de cordel: areia no amanhecer, amarelo ao meio-dia, tinta à noite. Vermelho é só o sol. */
 :root{color-scheme:light;--tinta:#1a1210;--areia:#e3cd9f;--amarelo:#f5bf3d;--verde:#9accb6;--branco:#f7e9e4;--sol:#dd2c1a}
+html.voltando body{opacity:0}body{transition:opacity .35s}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
 html{background:var(--areia)}body{margin:0;color:var(--tinta);font:400 18px/1.5 'Zilla Slab',Rockwell,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.lon{font-family:'Londrina Solid',Impact,sans-serif;font-weight:900;line-height:.92;margin:0;text-wrap:balance}
@@ -392,6 +394,21 @@ if(!quieto){const d=$('#dentes'),cima=$('#cima');let ant=-1;
 {const nav=$('nav'),topo=$('#topo'),lim=()=>quieto?innerHeight*.5:(topo.offsetHeight-innerHeight)*.58;
  const ve=()=>nav.classList.toggle('oculto',scrollY<lim());addEventListener('scroll',ve,{passive:true});addEventListener('resize',ve);ve()}
 $$('nav .marca').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const h=document.documentElement;h.style.scrollBehavior='auto';scrollTo(0,0);h.style.scrollBehavior=''}));
+$$('a[href^="#"]:not(.marca):not(#topo .bt)').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id);if(!el)return;e.preventDefault();if(id==='topo')scrollTo({top:0,behavior:quieto?'auto':'smooth'});else el.scrollIntoView({behavior:quieto?'auto':'smooth',block:'start'})}));
+/* ---------- Recarga: volta ao ponto exato depois que o filme monta ---------- */
+{const CH='bdb-pos',nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],tipo=nav&&nav.type;
+ addEventListener('pagehide',()=>{try{sessionStorage.setItem(CH,JSON.stringify({y:scrollY,w:innerWidth}))}catch(_){}});
+ const vai=()=>{let y=null,alvo=null;try{const g=JSON.parse(sessionStorage.getItem(CH)||'null');if(g&&(tipo==='reload'||tipo==='back_forward')&&Math.abs(g.w-innerWidth)<2)y=g.y}catch(_){}
+  if(y==null&&location.hash)alvo=document.getElementById(location.hash.slice(1));
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  if(window.ScrollTrigger)ScrollTrigger.refresh();
+  const h=document.documentElement;h.style.scrollBehavior='auto';
+  if(alvo)alvo.scrollIntoView({block:'start'});else scrollTo(0,y||0);
+  if(window.ScrollTrigger){ScrollTrigger.update();ScrollTrigger.getAll().forEach(st=>{const tw=st.getTween&&st.getTween();if(tw)tw.progress(1)})}
+  dispatchEvent(new Event('scroll'));h.style.scrollBehavior='';h.classList.remove('voltando')};
+ if(tipo==='reload'||tipo==='back_forward'||location.hash)document.documentElement.classList.add('voltando');
+ if(document.readyState==='complete')requestAnimationFrame(vai);else addEventListener('load',()=>requestAnimationFrame(vai),{once:true});
+ setTimeout(()=>document.documentElement.classList.remove('voltando'),2500)}
 /* ---------- "Ver as ideias": a câmera entra devagar pela boca ---------- */
 $('#topo .bt').addEventListener('click',e=>{e.preventDefault();const alvo=$('#quem').getBoundingClientRect().top+scrollY+2,html=document.documentElement;
   if(quieto){scrollTo(0,alvo);return}
@@ -472,13 +489,14 @@ function amanhecer(){const a=ato(COR.areia),{chapa}=a;
   // o crânio (testa, olhos, chifres, orelhas) sobe e tomba para trás quando a boca abre
   {const b=peca.boca.q,cr=peca.cr=new THREE.Group();cr.py=550-(b.y-b.h/2);cr.position.set(0,cr.py,0);G.add(cr);G.updateMatrixWorld(true);['chifre0','chifre1','g0','g1','cabeca','pupilas','moldura','pisca0','pisca1'].forEach(n=>cr.attach(peca[n]))}
   const ch=chapa((()=>{const f=onda(120,34,300,110,2),[e,c]=serra(2400,420,f,{s:9,linhas:9,passo:26,w:10,L:80});[[250,130,96,2]].forEach(q=>mandacaru(c,...q));return e})(),2.4,30);
-  a.arruma=()=>{const m=cel(),bx=m&&innerHeight<720,S=m?(bx?4.6:5):9.2,cx=m?-.1:Math.min(larguraVis*.5-3.95,7.2),cy=m?(bx?-2.85:-2.6):-.3;G.position.set(cx,cy,0);G.scale.setScalar(S/1100);G.rotation.z=-.045;G.updateMatrixWorld();
+  a.arruma=()=>{const m=cel(),bx=m&&innerHeight<720,S=m?(bx?4.6:5):9.2,cx=m?-.1:Math.min(larguraVis*.5-3.95,7.2),cy=m?(bx?-2.85:-2.6):-.3;a.cy=cy;a.sobe=m?(bx?1.25:1.4):0;G.position.set(cx,cy,0);G.scale.setScalar(S/1100);G.rotation.z=-.045;G.updateMatrixWorld();
     a.alvo=G.localToWorld(new THREE.Vector3(0,550-804,0));
-    ce.por(m?1:2.2,m?0:.4,14.5);so.por(cx,m?-2.1:.6,m?5.8:12);s1.lado(0,m?-3.5:-3.9,m?2.3:3.4);s2.lado(m?.6:-.5,m?-4.2:-4.5,m?2.4:3.2);ch.lado(0,m?-5:-5.05,m?1.9:2.3)};
+    ce.por(m?1:2.2,m?0:.4,14.5);so.por(cx,m?-2.1:.6,m?5.8:12);s1.lado(0,m?-3.5:-3.9,m?2.3:3.4);s2.lado(m?.6:-.5,m?-4.2:-4.5,m?2.4:3.2);ch.lado(0,m?-5.25:-5.05,m?1.9:2.3)};
   const dorme=[s1,s2,ch];a.entra=()=>{if(quieto)return;dorme.forEach((q,i)=>gsap.from(q.position,{y:'-=5',duration:1.7,ease:'expo.out',delay:.05+i*.1}));gsap.from(G.position,{y:'-=9',duration:1.9,ease:'expo.out',delay:.2});gsap.from(so.position,{y:'-=9',duration:2.3,ease:'power3.out'})};
   a.move=t=>{const p=prog.topo,E=gsap.parseEase('power2.inOut'),e=E(Math.min(1,Math.max(0,(p-.09)/.62))),ab=E(Math.min(1,p/.26));
     // mastiga de lado quando está quieto; escancara quando a página rola
     const n=(1-ab)*(Math.sin(t*.45)>-.25?1:0),M=n*Math.max(0,Math.sin(t*4.2)),A=ab*212+M*13,X=n*Math.sin(t*2.1)*9;
+    if(a.sobe){G.position.y=a.cy+a.sobe*ab;G.updateMatrixWorld();a.alvo.set(0,550-804,0);G.localToWorld(a.alvo)}
     const{boca,lingua,queixo,pupilas,g0,g1,pisca0,pisca1,cr}=peca,topo=boca.q.y-boca.q.h/2,ey=.36+.64*ab,U=ab*30;
     cr.position.y=cr.py+U;cr.rotation.x=-ab*.3;
     boca.visible=lingua.visible=A>1;boca.scale.y=boca.q.h*ey+U;boca.position.y=550-topo-boca.q.h*ey/2+U/2;
@@ -521,7 +539,7 @@ function noite(){const a=ato(COR.areia,COR.tinta),{chapa}=a,limpo=(x,y)=>cel()?y
 if(R){
   atos.topo=amanhecer();
   const faz=n=>atos[n]||(atos[n]=({verso:meioDia,noite}[n])(),atos[n].arruma(),R.compile(atos[n].cena,cam),atos[n]);
-  const ajusta=()=>{const w=innerWidth,h=$('#topo .palco').offsetHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,cel()?1.75:2));R.setSize(w,h,false);$('#cena').style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix();larguraVis=10*w/h;for(const k in atos)atos[k].arruma();pinta(performance.now()/1000)};
+  const ajusta=()=>{if(window.__parado)return;const w=innerWidth,h=$('#topo .palco').offsetHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,cel()?1.75:2));R.setSize(w,h,false);$('#cena').style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix();larguraVis=10*w/h;for(const k in atos)atos[k].arruma();pinta(performance.now()/1000)};
   const naTela=()=>['topo','verso','noite'].find(k=>{const b=$('#'+k).getBoundingClientRect();return b.top<innerHeight&&b.bottom>0});
   let ult='';function pinta(t){const k=naTela();if(k&&k!==ult){ult=k;document.documentElement.style.background=k==='noite'?COR.tinta:k==='verso'?COR.amarelo:COR.areia}if(!k||(k==='topo'&&prog.topo>.9)){return}const a=faz(k);a.move(quieto?1:t);a.sopra(quieto?3:t);R.render(a.cena,cam)}
   window.__pinta=pinta;
@@ -529,7 +547,9 @@ if(R){
   const ocioso=window.requestIdleCallback||(f=>setTimeout(f,600));setTimeout(()=>ocioso(()=>{faz('verso');ocioso(()=>faz('noite'))}),2200);
   if(quieto)addEventListener('scroll',()=>pinta(0),{passive:true});
   else gsap.ticker.add(t=>{if(window.__parado)return;rato.x+=(rato.X-rato.x)*.05;rato.y+=(rato.Y-rato.y)*.05;pinta(t)});
-}else{ // sem WebGL: o bode entra como gravura plana
+  $('#cena').addEventListener('webglcontextlost',e=>{e.preventDefault();window.__parado=true;$('#cena').style.display='none';plano()},{once:true});
+}else plano();
+function plano(){ // sem WebGL: o bode entra como gravura plana
   const t=imprime(bodeFrente(1,.16));t.style.cssText='position:absolute;right:0;bottom:-6%;height:min(92%,92vw);z-index:-1';$('#topo .palco').prepend(t);document.body.classList.add('plano');$('#noite').style.background=COR.tinta;$('#verso').style.background=COR.amarelo}
 
 /* ---------- Rolagem ---------- */
